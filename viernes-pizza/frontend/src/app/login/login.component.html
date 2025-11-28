@@ -24,9 +24,15 @@
                 </div>
             </div>
 
+            <div *ngIf="error" class="error-message">
+                {{ error }}
+            </div>
+
             <button type="submit" class="btn btn-primary btn-block">
                 Ingresar
             </button>
+
+            <p class="hint-text">Prueba: admin/admin123 o user/user123</p>
         </form>
     </div>
 </div>

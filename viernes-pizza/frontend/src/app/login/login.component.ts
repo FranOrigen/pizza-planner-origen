@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LucideAngularModule } from 'lucide-angular';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -14,14 +15,23 @@ import { LucideAngularModule } from 'lucide-angular';
 export class LoginComponent {
   username = '';
   password = '';
+  error = '';
 
-  constructor(private router: Router) { }
+  constructor(private auth: AuthService, private router: Router) { }
 
   login() {
     console.log('Login attempt', this.username, this.password);
-    // Simulate login
-    if (this.username && this.password) {
-      this.router.navigate(['/events']);
-    }
+    this.error = '';
+
+    this.auth.login({ username: this.username, password: this.password }).subscribe({
+      next: () => {
+        console.log('Login successful');
+        this.router.navigate(['/events']);
+      },
+      error: (err) => {
+        console.error('Login error:', err);
+        this.error = 'Credenciales inválidas';
+      }
+    });
   }
 }
