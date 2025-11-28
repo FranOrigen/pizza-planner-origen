@@ -1,0 +1,8 @@
+<div class="login-container">
+    <h2>Login</h2>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    <input [(ngModel)]="username" placeholder="Username" />
+    <input [(ngModel)]="password" type="password" placeholder="Password" />
+    <button (click)="login()">Login</button>
+    <p>Hint: admin/admin123 or user/user123</p>
+</div>

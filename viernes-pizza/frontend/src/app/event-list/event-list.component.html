@@ -1,0 +1,7 @@
+<h2>Upcoming Pizza Fridays</h2>
+<div class="event-list">
+    <div *ngFor="let event of events" class="event-card">
+        <h3>{{ event.date | date:'fullDate' }}</h3>
+        <a [routerLink]="['/events', event.id]">View Details</a>
+    </div>
+</div>
