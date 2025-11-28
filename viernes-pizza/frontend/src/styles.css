@@ -1,11 +1,174 @@
-body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
-.navbar { background: #ff5722; color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
-.navbar a { color: white; text-decoration: none; margin-left: 1rem; }
-.navbar button { background: white; color: #ff5722; border: none; padding: 0.5rem 1rem; cursor: pointer; margin-left: 1rem; }
-.container { padding: 2rem; max-width: 800px; margin: 0 auto; }
-.event-card { background: white; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-.grid { display: flex; gap: 2rem; }
-.column { flex: 1; background: white; padding: 1rem; border-radius: 4px; }
-input, select { display: block; width: 100%; margin-bottom: 1rem; padding: 0.5rem; }
-button { background: #ff5722; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; }
-.error { color: red; }
+:root {
+  /* PALETA DE COLORES (ORIGEN) */
+  --primary: #00D9A3;        /* Verde agua brillante */
+  --primary-light: #33E3B5;  /* Verde claro */
+  --secondary: #6B8FFF;      /* Azul/morado del logo */
+  --secondary-dark: #4A6FE8; /* Azul más oscuro */
+  --dark-bg: #0A0E27;        /* Azul marino muy oscuro */
+  --card-bg: #141B3D;        /* Azul oscuro para tarjetas */
+  --text-primary: #FFFFFF;   /* Texto principal */
+  --text-secondary: #A0AEC0; /* Texto secundario */
+  
+  /* GRADIENTS */
+  --gradient-primary: linear-gradient(135deg, #00D9A3 0%, #6B8FFF 100%);
+  --gradient-card: linear-gradient(145deg, #141B3D 0%, #1a2347 100%);
+  --gradient-text: linear-gradient(135deg, #00D9A3 0%, #6B8FFF 100%);
+  --gradient-border: linear-gradient(135deg, rgba(0, 217, 163, 0.5) 0%, rgba(107, 143, 255, 0.5) 100%);
+
+  /* SPACING & SIZES */
+  --navbar-height: 70px;
+  --border-radius: 16px;
+  --border-radius-sm: 8px;
+}
+
+/* RESET & BASE */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--dark-bg);
+  background-image: radial-gradient(circle at 50% 0%, rgba(107, 143, 255, 0.1) 0%, transparent 50%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 1rem 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+/* UTILITIES */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: var(--card-bg);
+  background-image: var(--gradient-card);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 217, 163, 0.3);
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 217, 163, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--dark-bg), var(--dark-bg)), var(--gradient-primary);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  box-shadow: 2px 1000px 1px var(--dark-bg) inset;
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  box-shadow: 2px 1000px 1px var(--card-bg) inset, 0 4px 15px rgba(0, 217, 163, 0.2);
+}
+
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* FORMS */
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(0, 217, 163, 0.1);
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+

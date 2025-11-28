@@ -1,54 +1,107 @@
-<div *ngIf="event">
-    <h2>{{ event.date | date:'fullDate' }}</h2>
-
-    <div class="grid">
-        <div class="column">
-            <h3>Participants</h3>
-            <ul>
-                <li *ngFor="let reg of event.registrations">
-                    User {{ reg.user_id }}: {{ reg.selected_pizza || 'No pizza' }} / {{ reg.selected_activity || 'No
-                    activity' }}
-                </li>
-            </ul>
-
-            <h3>Register / Update</h3>
-            <div class="form-group">
-                <label>Select Pizza:</label>
-                <select [(ngModel)]="registration.selected_pizza">
-                    <option value="">None</option>
-                    <option *ngFor="let p of pizzaProposals" [value]="p.description">{{ p.description }}</option>
-                </select>
+<div class="event-detail-container" *ngIf="event">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <lucide-icon name="calendar" size="16"></lucide-icon>
+                {{ event.date | date:'fullDate' }}
             </div>
-            <div class="form-group">
-                <label>Select Activity:</label>
-                <select [(ngModel)]="registration.selected_activity">
-                    <option value="">None</option>
-                    <option *ngFor="let p of activityProposals" [value]="p.description">{{ p.description }}</option>
-                </select>
+            <h1 class="hero-title">{{ event.title }}</h1>
+            <div class="hero-meta">
+                <div class="meta-pill">
+                    <lucide-icon name="clock" size="16"></lucide-icon>
+                    {{ event.time }}
+                </div>
+                <div class="meta-pill">
+                    <lucide-icon name="map-pin" size="16"></lucide-icon>
+                    {{ event.location }}
+                </div>
+                <div class="meta-pill highlight">
+                    <lucide-icon name="user" size="16"></lucide-icon>
+                    {{ event.participants.length }} Participantes
+                </div>
             </div>
-            <button (click)="register()">{{ isRegistered() ? 'Update' : 'Register' }}</button>
+        </div>
+        <div class="hero-pattern"></div>
+    </div>
+
+    <div class="container content-container">
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn" [class.active]="activeTab === 'participants'" (click)="activeTab = 'participants'">
+                Participantes
+            </button>
+            <button class="tab-btn" [class.active]="activeTab === 'pizzas'" (click)="activeTab = 'pizzas'">
+                Propuestas de Pizza
+            </button>
+            <button class="tab-btn" [class.active]="activeTab === 'activities'" (click)="activeTab = 'activities'">
+                Actividades
+            </button>
         </div>
 
-        <div class="column">
-            <h3>Proposals</h3>
+        <!-- Participants Tab -->
+        <div class="tab-content animate-fade-in-up" *ngIf="activeTab === 'participants'">
+            <div class="section-header">
+                <h2>¿Quiénes van?</h2>
+                <button class="btn btn-primary" (click)="joinEvent()">
+                    <lucide-icon name="plus" size="18"></lucide-icon>
+                    Apuntarme
+                </button>
+            </div>
+            <div class="participants-grid">
+                <div class="participant-card" *ngFor="let p of event.participants">
+                    <div class="avatar">{{ p.name.charAt(0) }}</div>
+                    <span class="name">{{ p.name }}</span>
+                </div>
+            </div>
+        </div>
 
-            <h4>Pizzas</h4>
-            <ul>
-                <li *ngFor="let p of pizzaProposals">{{ p.description }}</li>
-            </ul>
+        <!-- Pizzas Tab -->
+        <div class="tab-content animate-fade-in-up" *ngIf="activeTab === 'pizzas'">
+            <div class="section-header">
+                <h2>Propuestas de Pizza</h2>
+                <button class="btn btn-outline" (click)="showProposalForm = true">
+                    <lucide-icon name="plus" size="18"></lucide-icon>
+                    Proponer Pizza
+                </button>
+            </div>
+            <div class="proposals-grid">
+                <div class="card proposal-card" *ngFor="let pizza of event.pizzas">
+                    <div class="proposal-icon">🍕</div>
+                    <div class="proposal-info">
+                        <h3>{{ pizza.name }}</h3>
+                        <p>{{ pizza.description }}</p>
+                        <div class="votes">
+                            <span>{{ pizza.votes }} votos</span>
+                            <button class="btn-vote">👍</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            <h4>Activities</h4>
-            <ul>
-                <li *ngFor="let p of activityProposals">{{ p.description }}</li>
-            </ul>
-
-            <h4>Add Proposal</h4>
-            <input [(ngModel)]="newProposal.description" placeholder="Description" />
-            <select [(ngModel)]="newProposal.type">
-                <option value="pizza">Pizza</option>
-                <option value="activity">Activity</option>
-            </select>
-            <button (click)="addProposal()">Add</button>
+        <!-- Activities Tab -->
+        <div class="tab-content animate-fade-in-up" *ngIf="activeTab === 'activities'">
+            <div class="section-header">
+                <h2>Propuestas de Actividad</h2>
+                <button class="btn btn-outline">
+                    <lucide-icon name="plus" size="18"></lucide-icon>
+                    Proponer Actividad
+                </button>
+            </div>
+            <div class="proposals-grid">
+                <div class="card proposal-card" *ngFor="let activity of event.activities">
+                    <div class="proposal-icon">🎮</div>
+                    <div class="proposal-info">
+                        <h3>{{ activity.name }}</h3>
+                        <p>{{ activity.description }}</p>
+                        <div class="votes">
+                            <span>{{ activity.votes }} votos</span>
+                            <button class="btn-vote">👍</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

@@ -1,0 +1,28 @@
+<nav class="navbar">
+    <div class="container navbar-content">
+        <a routerLink="/" class="logo">
+            <span class="logo-text">ORIGEN</span>
+        </a>
+
+        <div class="nav-links">
+            <a routerLink="/events" routerLinkActive="active">Eventos</a>
+            <a routerLink="/create-event" routerLinkActive="active" *ngIf="isAdmin">Crear Evento</a>
+        </div>
+
+        <div class="user-actions">
+            <ng-container *ngIf="currentUser; else loginBtn">
+                <div class="user-profile">
+                    <span class="user-name">{{ currentUser.name }}</span>
+                    <button (click)="logout()" class="btn-icon" aria-label="Cerrar sesión">
+                        <lucide-icon name="log-out"></lucide-icon>
+                    </button>
+                </div>
+            </ng-container>
+            <ng-template #loginBtn>
+                <a routerLink="/login" class="btn btn-primary btn-sm">
+                    Iniciar Sesión
+                </a>
+            </ng-template>
+        </div>
+    </div>
+</nav>

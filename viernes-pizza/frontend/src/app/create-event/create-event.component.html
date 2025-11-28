@@ -1,3 +1,95 @@
-<h2>Create Event</h2>
-<input type="date" [(ngModel)]="date" />
-<button (click)="create()">Create</button>
+<div class="container page-container">
+    <div class="page-header">
+        <h1>Crear Nuevo Evento</h1>
+        <p>Planifica el próximo viernes de pizza</p>
+    </div>
+
+    <div class="wizard-container">
+        <!-- Stepper -->
+        <div class="stepper">
+            <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Detalles</span>
+            </div>
+            <div class="step-line" [class.active]="currentStep > 1"></div>
+            <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Ubicación</span>
+            </div>
+            <div class="step-line" [class.active]="currentStep > 2"></div>
+            <div class="step" [class.active]="currentStep >= 3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Confirmar</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Details -->
+        <div class="step-content animate-fade-in-up" *ngIf="currentStep === 1">
+            <div class="form-group">
+                <label for="title">Título del Evento</label>
+                <input type="text" id="title" [(ngModel)]="eventData.title" placeholder="Ej: Viernes de Pizza & Gaming">
+            </div>
+            <div class="form-group">
+                <label for="date">Fecha (Solo Viernes)</label>
+                <input type="date" id="date" [(ngModel)]="eventData.date" (change)="validateDate()">
+                <p class="error-text" *ngIf="dateError">{{ dateError }}</p>
+            </div>
+            <div class="form-group">
+                <label for="time">Hora</label>
+                <input type="time" id="time" [(ngModel)]="eventData.time">
+            </div>
+        </div>
+
+        <!-- Step 2: Location -->
+        <div class="step-content animate-fade-in-up" *ngIf="currentStep === 2">
+            <div class="form-group">
+                <label for="location">Ubicación</label>
+                <select id="location" [(ngModel)]="eventData.location">
+                    <option value="">Selecciona una sala...</option>
+                    <option value="Sala de Descanso">Sala de Descanso</option>
+                    <option value="Sala de Juntas A">Sala de Juntas A</option>
+                    <option value="Terraza">Terraza</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Descripción (Opcional)</label>
+                <textarea id="description" rows="4" [(ngModel)]="eventData.description"
+                    placeholder="Detalles adicionales..."></textarea>
+            </div>
+        </div>
+
+        <!-- Step 3: Preview -->
+        <div class="step-content animate-fade-in-up" *ngIf="currentStep === 3">
+            <div class="preview-card">
+                <h3>Resumen del Evento</h3>
+                <div class="preview-item">
+                    <strong>Título:</strong> {{ eventData.title }}
+                </div>
+                <div class="preview-item">
+                    <strong>Fecha:</strong> {{ eventData.date | date:'fullDate' }}
+                </div>
+                <div class="preview-item">
+                    <strong>Hora:</strong> {{ eventData.time }}
+                </div>
+                <div class="preview-item">
+                    <strong>Ubicación:</strong> {{ eventData.location }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="wizard-actions">
+            <button class="btn btn-outline" (click)="prevStep()" *ngIf="currentStep > 1">
+                Atrás
+            </button>
+            <button class="btn btn-primary" (click)="nextStep()" *ngIf="currentStep < 3">
+                Siguiente
+                <lucide-icon name="chevron-right" size="18"></lucide-icon>
+            </button>
+            <button class="btn btn-primary" (click)="createEvent()" *ngIf="currentStep === 3">
+                Crear Evento
+                <lucide-icon name="plus" size="18"></lucide-icon>
+            </button>
+        </div>
+    </div>
+</div>

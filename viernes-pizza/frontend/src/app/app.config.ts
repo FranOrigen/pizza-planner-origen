@@ -1,7 +1,7 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection, importProvidersFrom } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
-import { HttpInterceptorFn } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors, HttpInterceptorFn } from '@angular/common/http';
+import { LucideAngularModule, Pizza, Calendar, User, LogOut, Plus, ChevronRight, MapPin, Clock, Lock } from 'lucide-angular';
 
 import { routes } from './app.routes';
 
@@ -19,6 +19,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withFetch(),
       withInterceptors([credentialsInterceptor])
-    )
+    ),
+    importProvidersFrom(LucideAngularModule.pick({ Pizza, Calendar, User, LogOut, Plus, ChevronRight, MapPin, Clock, Lock }))
   ]
 };

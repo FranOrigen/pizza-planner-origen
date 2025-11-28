@@ -1,27 +1,27 @@
 import { Component } from '@angular/core';
-import { AuthService } from '../services/auth.service';
-import { Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { LucideAngularModule } from 'lucide-angular';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css'
+  styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
   username = '';
   password = '';
-  error = '';
 
-  constructor(private auth: AuthService, private router: Router) { }
+  constructor(private router: Router) { }
 
   login() {
-    this.auth.login({ username: this.username, password: this.password }).subscribe({
-      next: () => this.router.navigate(['/events']),
-      error: () => this.error = 'Invalid credentials'
-    });
+    console.log('Login attempt', this.username, this.password);
+    // Simulate login
+    if (this.username && this.password) {
+      this.router.navigate(['/events']);
+    }
   }
 }

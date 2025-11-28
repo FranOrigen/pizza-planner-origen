@@ -1,8 +1,32 @@
 <div class="login-container">
-    <h2>Login</h2>
-    <div *ngIf="error" class="error">{{ error }}</div>
-    <input [(ngModel)]="username" placeholder="Username" />
-    <input [(ngModel)]="password" type="password" placeholder="Password" />
-    <button (click)="login()">Login</button>
-    <p>Hint: admin/admin123 or user/user123</p>
+    <div class="card login-card">
+        <div class="login-header">
+            <h1 class="brand-title">Viernes de Pizza</h1>
+            <p class="brand-subtitle">Bienvenido a ORIGEN</p>
+        </div>
+
+        <form (ngSubmit)="login()">
+            <div class="form-group">
+                <label for="username" class="sr-only">Usuario</label>
+                <div class="input-wrapper">
+                    <lucide-icon name="user" class="input-icon"></lucide-icon>
+                    <input type="text" id="username" placeholder="Usuario" [(ngModel)]="username" name="username"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="sr-only">Contraseña</label>
+                <div class="input-wrapper">
+                    <lucide-icon name="lock" class="input-icon"></lucide-icon>
+                    <input type="password" id="password" placeholder="Contraseña" [(ngModel)]="password" name="password"
+                        required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                Ingresar
+            </button>
+        </form>
+    </div>
 </div>
